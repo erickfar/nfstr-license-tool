@@ -68,6 +68,8 @@ def apply_theme(root: tk.Tk) -> None:
     style.configure("Subtitle.TLabel", background=SURFACE, foreground=MUTED, font=font(10))
     style.configure("Section.TLabel", background=BG, foreground=ACCENT, font=font(9, "bold"))
     style.configure("Muted.TLabel", background=BG, foreground=MUTED, font=font(9))
+    style.configure("Hint.TLabel", background=SURFACE_2, foreground=MUTED, font=font(9),
+                    padding=(10, 7))
     style.configure("Faint.TLabel", background=BG, foreground=FAINT, font=font(8))
     style.configure("Ok.TLabel", background=SURFACE_2, foreground=SUCCESS, font=font(11, "bold"))
     style.configure("Warn.TLabel", background=SURFACE_2, foreground=WARN, font=font(11, "bold"))

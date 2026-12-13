@@ -66,4 +66,5 @@ TABLE = {
     "Restaurador de licencia para Need for Speed: The Run (PC).\n\nReemite la licencia DRM local para que el juego pueda arrancar cuando la licencia guardada ya no coincide con el hardware actual.\n\nNo incluye ni distribuye el juego: necesitas tu propia copia.": "Восстановление лицензии для Need for Speed: The Run (PC).\n\nПовторно выдаёт локальную лицензию DRM, чтобы игра запускалась, когда сохранённая лицензия больше не соответствует текущему оборудованию.\n\nНе содержит и не распространяет игру: нужна собственная копия.",
     "Versión": "Версия",
     "Sin telemetría, sin cuentas, sin conexión.": "Без телеметрии, без аккаунтов, без сети.",
+    "Cuándo usar esta herramienta: cuando el juego se cierra solo a los pocos segundos de pulsar Jugar, normalmente tras cambiar hardware o reinstalar Windows. Si el juego arranca bien, no hace falta.": "Когда использовать: если игра закрывается сама через несколько секунд после нажатия «Играть», обычно после смены комплектующих или переустановки Windows. Если игра запускается нормально — не нужно.",
 }

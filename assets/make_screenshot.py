@@ -24,20 +24,31 @@ def main() -> None:
     app.update_idletasks()
     app.update()
 
+    # bring it to the front so the grab cannot catch another window
+    try:
+        app.attributes("-topmost", True)
+    except Exception:
+        pass
+    app.deiconify()
+    app.lift()
+    app.focus_force()
+    app.update()
+
     # wait for the background scan to populate the status card
-    deadline = time.time() + 8
+    deadline = time.time() + 10
     while app._state is None and time.time() < deadline:
         app.update()
         time.sleep(0.05)
 
     # let the log drain into the widget
-    for _ in range(30):
+    for _ in range(40):
         app.update()
         time.sleep(0.03)
 
+    app.lift()
     app.update_idletasks()
     app.update()
-    time.sleep(0.4)
+    time.sleep(0.8)
 
     x, y = app.winfo_rootx(), app.winfo_rooty()
     w, h = app.winfo_width(), app.winfo_height()

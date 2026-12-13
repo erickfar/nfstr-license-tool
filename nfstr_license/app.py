@@ -116,6 +116,17 @@ class App(tk.Tk):
                      (self.btn_admin, "Reiniciar como administrador")):
             self._widgets[w] = ("text", k)
 
+        hint = ttk.Label(
+            body,
+            text=tr("Cuándo usar esta herramienta: cuando el juego se cierra solo a los pocos "
+                    "segundos de pulsar Jugar, normalmente tras cambiar hardware o reinstalar "
+                    "Windows. Si el juego arranca bien, no hace falta."),
+            style="Hint.TLabel", wraplength=720, justify="left")
+        hint.pack(fill="x", pady=(10, 0))
+        self._widgets[hint] = ("text", "Cuándo usar esta herramienta: cuando el juego se cierra solo a los pocos "
+                                       "segundos de pulsar Jugar, normalmente tras cambiar hardware o reinstalar "
+                                       "Windows. Si el juego arranca bien, no hace falta.")
+
         logbar = ttk.Frame(body)
         logbar.pack(fill="x", pady=(10, 4))
         lab = ttk.Label(logbar, text=tr("Registro"), style="Section.TLabel")

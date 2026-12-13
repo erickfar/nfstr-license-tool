@@ -1,0 +1,6 @@
+# Runtime dependencies: none — the tool only uses the Python standard library
+# (tkinter, ctypes, winreg).
+
+# Development / packaging only:
+# pyinstaller>=6.0
+# pillow>=10.0

@@ -98,7 +98,8 @@ pip install pyinstaller pillow
 python build_exe.py
 ```
 
-Produces `dist/NFSTR-License-Tool.exe` (single file, no console).
+Produces `release/NFSTR-License-Tool/` (folder with the executable and its dependencies)
+and, with `--zip`, `release/NFSTR-License-Tool_portable.zip` for the Release.
 
 ## Layout
 

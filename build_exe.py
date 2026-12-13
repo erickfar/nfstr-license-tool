@@ -18,14 +18,26 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = "NFSTR-License-Tool"
 ICON = os.path.join(HERE, "assets", "icon.ico")
 ENTRY = os.path.join(HERE, "run_tool.py")
-DIST = os.path.join(HERE, "dist")
+DIST = os.path.join(HERE, "release")
 BUILD = os.path.join(HERE, "build")
+
+
+def _clean(path: str) -> None:
+    """Remove a build artifact, tolerating locks (the app may be running)."""
+    try:
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+        elif os.path.isfile(path):
+            os.remove(path)
+    except OSError as exc:
+        print("warning: could not remove {0} ({1}); building anyway".format(path, exc))
 
 
 def _zip_folder(folder: str, zip_path: str) -> None:
@@ -87,6 +99,8 @@ def _write_extras(folder: str) -> None:
 
 
 def main() -> int:
+    global DIST, NAME
+
     try:
         import PyInstaller  # noqa: F401
     except ImportError:
@@ -101,17 +115,28 @@ def main() -> int:
     onefile = "--onefile" in sys.argv
     want_zip = "--zip" in sys.argv
 
-    # clean previous output for this mode
+    # allow an alternative output root: --out <folder>
+    if "--out" in sys.argv:
+        idx = sys.argv.index("--out")
+        if idx + 1 < len(sys.argv):
+            DIST = os.path.abspath(sys.argv[idx + 1])
+
+    if not onefile:
+        target = os.path.join(DIST, NAME)
+        if os.path.isdir(target):
+            # if the previous output cannot be removed (locked by a running copy or
+            # by a restrictive ACL), fall back to a fresh timestamped folder so the
+            # build never fails on cleanup.
+            _clean(target)
+            if os.path.isdir(target):
+                stamp = time.strftime("%Y%m%d-%H%M%S")
+                print("warning: {0} is locked, building as {1}-{2}".format(target, NAME, stamp))
+                NAME = "{0}-{1}".format(NAME, stamp)
+
     os.makedirs(DIST, exist_ok=True)
-    for path in (BUILD, os.path.join(DIST, NAME), os.path.join(DIST, NAME + ".exe"),
-                 os.path.join(DIST, NAME + "_portable.zip")):
-        if os.path.isdir(path):
-            shutil.rmtree(path, ignore_errors=True)
-        elif os.path.isfile(path):
-            try:
-                os.remove(path)
-            except OSError:
-                pass
+    _clean(BUILD)
+    _clean(os.path.join(DIST, NAME + ".exe"))
+    _clean(os.path.join(DIST, NAME + "_portable.zip"))
 
     args = [
         sys.executable, "-m", "PyInstaller",

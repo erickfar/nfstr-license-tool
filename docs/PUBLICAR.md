@@ -18,23 +18,23 @@ python -m venv .venv
 Genera:
 
 ```
-dist\NFSTR-License-Tool\              <- carpeta con el ejecutable y sus dependencias
-dist\NFSTR-License-Tool_portable.zip  <- lo que se sube al Release
+release\NFSTR-License-Tool\              <- carpeta con el ejecutable y sus dependencias
+release\NFSTR-License-Tool_portable.zip  <- lo que se sube al Release
 ```
 
-`dist/`, `build/` y `.venv/` están en `.gitignore`: nunca se versionan.
+`release/`, `dist/`, `build/` y `.venv/` están en `.gitignore`: nunca se versionan.
 
 ## 2. Comprobar el ejecutable antes de publicar
 
 ```bat
-dist\NFSTR-License-Tool\NFSTR-License-Tool.exe
+release\NFSTR-License-Tool\NFSTR-License-Tool.exe
 ```
 
 Debe abrir la ventana, detectar el juego y mostrar el estado. También hay un modo
 de diagnóstico sin interfaz que escribe un informe y termina:
 
 ```bat
-dist\NFSTR-License-Tool\NFSTR-License-Tool.exe --selftest informe.txt
+release\NFSTR-License-Tool\NFSTR-License-Tool.exe --selftest informe.txt
 ```
 
 El informe debe acabar en `RESULT=OK`, con `frozen=True` y `languages=es,en,de,fr,pl,ru`.
@@ -62,7 +62,7 @@ git push -u origin main
 2. *Choose a tag* → escribe `v1.0.0` → **Create new tag**.
 3. Título: `NFSTR License Tool v1.0.0`.
 4. Descripción: copia la sección `[1.0.0]` de `CHANGELOG.md`.
-5. Adjunta `dist\NFSTR-License-Tool_portable.zip` en *Attach binaries*.
+5. Adjunta `release\NFSTR-License-Tool_portable.zip` en *Attach binaries*.
 6. **Publish release**.
 
 ### Opción B — GitHub CLI
@@ -70,7 +70,7 @@ git push -u origin main
 ```bat
 winget install --id GitHub.cli
 gh auth login
-gh release create v1.0.0 "dist\NFSTR-License-Tool_portable.zip" ^
+gh release create v1.0.0 "release\NFSTR-License-Tool_portable.zip" ^
    --title "NFSTR License Tool v1.0.0" --notes-file CHANGELOG.md
 ```
 

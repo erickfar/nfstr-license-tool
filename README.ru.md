@@ -1,5 +1,7 @@
 # NFSTR License Tool
 
+[Español](README.md) · [English](README.en.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · **Русский**
+
 **Восстановление лицензии для Need for Speed: The Run (PC).**
 
 Когда игра закрывается сама через несколько секунд после запуска — или зависает на чёрном

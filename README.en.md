@@ -1,5 +1,7 @@
 # NFSTR License Tool
 
+[Español](README.md) · **English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Polski](README.pl.md) · [Русский](README.ru.md)
+
 **License restorer for Need for Speed: The Run (PC).**
 
 When the game closes by itself a few seconds after starting —or hangs on a black screen after the

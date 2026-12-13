@@ -1,5 +1,7 @@
 # NFSTR License Tool
 
+[Español](README.md) · [English](README.en.md) · **Deutsch** · [Français](README.fr.md) · [Polski](README.pl.md) · [Русский](README.ru.md)
+
 **Lizenz-Reparatur für Need for Speed: The Run (PC).**
 
 Wenn das Spiel wenige Sekunden nach dem Start von selbst schließt — oder nach dem Ladebildschirm

@@ -37,6 +37,55 @@ def _zip_folder(folder: str, zip_path: str) -> None:
                 zf.write(full, os.path.join(os.path.basename(folder), rel))
 
 
+LEEME = """NFSTR License Tool - Need for Speed: The Run
+============================================
+
+IMPORTANTE: extrae TODO el contenido de este ZIP antes de ejecutar nada.
+
+  Correcto:  clic derecho > Extraer todo...  y luego abre Iniciar.cmd
+  Incorrecto: abrir el ZIP y hacer doble clic en el .exe de dentro
+              (Windows no puede cargar las DLL que lo acompanan y
+               muestra un error de "python39.dll")
+
+Contenido:
+  NFSTR-License-Tool.exe   programa principal
+  python39.dll, tcl*.dll   dependencias que deben estar SIEMPRE junto al .exe
+  Iniciar.cmd              lanzador recomendado
+
+Uso:
+  1. Ejecuta Iniciar.cmd (o el .exe) y acepta el aviso de administrador.
+  2. Pulsa "Comprobar estado".
+  3. Pulsa "Reparar licencia" y confirma.
+  4. Abre la EA app y lanza el juego.
+
+Notas:
+  - El ejecutable no esta firmado; SmartScreen puede avisar de "editor
+    desconocido". Elige "Mas informacion > Ejecutar de todas formas".
+  - Cierra la ventana de la EA app si la tienes abierta: la herramienta
+    la cerrara para poder escribir en la carpeta de licencias.
+
+Mas informacion: README del repositorio.
+"""
+
+LANZADOR = """@echo off
+setlocal
+cd /d "%~dp0"
+start "" "NFSTR-License-Tool.exe"
+endlocal
+"""
+
+
+def _write_extras(folder: str) -> None:
+    """Drop the read-me and launcher next to the executable."""
+    try:
+        with open(os.path.join(folder, "LEEME.txt"), "w", encoding="utf-8", newline="\r\n") as fh:
+            fh.write(LEEME)
+        with open(os.path.join(folder, "Iniciar.cmd"), "w", encoding="utf-8", newline="\r\n") as fh:
+            fh.write(LANZADOR)
+    except OSError as exc:
+        print("warning: could not write extra files:", exc)
+
+
 def main() -> int:
     try:
         import PyInstaller  # noqa: F401
@@ -92,6 +141,8 @@ def main() -> int:
         out = os.path.join(folder, NAME + ".exe")
         print("\nBuilt folder:", folder)
         print("Launcher    :", out)
+        if os.path.isdir(folder):
+            _write_extras(folder)
         if want_zip and os.path.isdir(folder):
             zip_path = os.path.join(DIST, NAME + "_portable.zip")
             _zip_folder(folder, zip_path)
